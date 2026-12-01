@@ -33,7 +33,9 @@ hpFilter = designfilt('highpassfir', ...
     'SampleRate', Fs);
 
 %% 4. Apply Filter to Corrupted Signal
-% I apply the digital filter to the noisy signal data using zero-phase filtering.
+% I apply the FIR filter with filter(), which is causal: the output lags the
+% input by N/2 samples (the filter's group delay), which causes the short
+% start-up transient near t = 0. 
 s_filtered = filter(hpFilter, s_raw);
 
 %% 5. Plot 1: Filter Magnitude Response (Bode Plot)
